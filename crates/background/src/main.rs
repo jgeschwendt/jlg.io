@@ -14,18 +14,16 @@ use bevy::{
 
 use crate::pointer::{Pointer, PointerPlugin};
 
-const SIM_HEIGHT: u32 = 270;
 const SIM_LAYER: usize = 1;
-const SIM_RESOLUTION: Vec2 = Vec2::new(SIM_WIDTH as f32, SIM_HEIGHT as f32);
-const SIM_WIDTH: u32 = 480;
+const SIM_RESOLUTION: Vec2 = Vec2::new(480.0, 270.0);
 
 #[derive(Asset, AsBindGroup, Clone, TypePath)]
 struct BackgroundMaterial {
-    #[uniform(0)]
-    tint: LinearRgba,
     #[texture(1)]
     #[sampler(2)]
     fluid: Handle<Image>,
+    #[uniform(0)]
+    tint: LinearRgba,
 }
 
 impl Material2d for BackgroundMaterial {
@@ -48,8 +46,11 @@ impl Material2d for SimMaterial {
     }
 }
 
-// Field order is the uniform's memory layout, not alphabetical.
 #[derive(Clone, Default, ShaderType)]
+#[expect(
+    clippy::arbitrary_source_item_ordering,
+    reason = "field order is the uniform's memory layout"
+)]
 struct SimParams {
     mouse: Vec4,
     resolution: Vec2,
@@ -62,7 +63,7 @@ struct Backdrop;
 #[derive(Component)]
 struct SimCamera;
 
-/// The ping-pong pair (`write` indexes the texture the sim camera targets), the two
+/// The ping-pong pair (`[write, read]` for the coming frame, swapped after each), the two
 /// materials that reference it, and the history the sim shader needs each frame.
 #[derive(Resource)]
 struct SimState {
@@ -70,7 +71,6 @@ struct SimState {
     images: [Handle<Image>; 2],
     pointer: Option<Vec2>,
     quad: Handle<SimMaterial>,
-    write: usize,
 }
 
 struct BackgroundPlugin;
@@ -110,18 +110,19 @@ fn main() {
 // Rgba16Float carries signed velocity and pressure; WebGL2 renders to it through
 // EXT_color_buffer_float and filters half-float linearly in core.
 fn sim_target(images: &mut Assets<Image>) -> Handle<Image> {
-    let mut image =
-        Image::new_target_texture(SIM_WIDTH, SIM_HEIGHT, TextureFormat::Rgba16Float, None);
+    let size = SIM_RESOLUTION.as_uvec2();
+    let mut image = Image::new_target_texture(size.x, size.y, TextureFormat::Rgba16Float, None);
     image.sampler = ImageSampler::linear();
     images.add(image)
 }
 
+#[expect(clippy::single_call_fn, reason = "registered as a Startup system")]
 fn setup(
-    mut backgrounds: ResMut<Assets<BackgroundMaterial>>,
-    mut commands: Commands,
-    mut images: ResMut<Assets<Image>>,
-    mut meshes: ResMut<Assets<Mesh>>,
-    mut sims: ResMut<Assets<SimMaterial>>,
+    mut backgrounds: ResMut<'_, Assets<BackgroundMaterial>>,
+    mut commands: Commands<'_, '_>,
+    mut images: ResMut<'_, Assets<Image>>,
+    mut meshes: ResMut<'_, Assets<Mesh>>,
+    mut sims: ResMut<'_, Assets<SimMaterial>>,
 ) {
     let targets = [sim_target(&mut images), sim_target(&mut images)];
     let backdrop = backgrounds.add(BackgroundMaterial {
@@ -173,27 +174,34 @@ fn setup(
         images: targets,
         pointer: None,
         quad,
-        write: 1,
     });
 }
 
 // Swap the ping-pong pair and refresh the sim uniforms. The backdrop samples the
 // texture written this frame; the sim camera (order -1) has already filled it.
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "`Vec2` operators are componentwise float math and cannot overflow"
+)]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Bevy extracts system params by value"
+)]
+#[expect(clippy::single_call_fn, reason = "registered as an Update system")]
 fn advance_sim(
-    mut backgrounds: ResMut<Assets<BackgroundMaterial>>,
-    mut sims: ResMut<Assets<SimMaterial>>,
-    mut state: ResMut<SimState>,
-    mut target: Single<&mut RenderTarget, With<SimCamera>>,
-    pointer: Res<Pointer>,
-    window: Single<&Window>,
+    mut backgrounds: ResMut<'_, Assets<BackgroundMaterial>>,
+    mut sims: ResMut<'_, Assets<SimMaterial>>,
+    mut state: ResMut<'_, SimState>,
+    mut target: Single<'_, '_, &mut RenderTarget, With<SimCamera>>,
+    pointer: Res<'_, Pointer>,
+    window: Single<'_, '_, &Window>,
 ) {
-    state.write = 1 - state.write;
-    let read = state.images[1 - state.write].clone();
-    let write = state.images[state.write].clone();
+    let [write, read] = state.images.clone();
+    state.images.swap(0, 1);
 
     // Client CSS pixels are y-down and so is the sim's texel space, so this is a
     // plain rescale. A pointer that just woke up has no meaningful previous position.
-    let viewport = Vec2::new(window.width(), window.height()).max(Vec2::ONE);
+    let viewport = window.size().max(Vec2::ONE);
     let current = pointer.position * SIM_RESOLUTION / viewport;
     let prior = state.pointer.unwrap_or(current);
     state.pointer = pointer.active.then_some(current);
@@ -211,8 +219,20 @@ fn advance_sim(
 
 // Keep the unit quad stretched across the window; Camera2d maps 1 world unit to 1 px.
 // The 2px overscan hides logical/physical rounding slivers at the viewport edges.
-fn fit_to_window(window: Single<&Window>, mut backdrops: Query<&mut Transform, With<Backdrop>>) {
-    let scale = Vec3::new(window.width() + 2.0, window.height() + 2.0, 1.0);
+#[expect(
+    clippy::arithmetic_side_effects,
+    reason = "`Vec2` operators are componentwise float math and cannot overflow"
+)]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Bevy extracts system params by value"
+)]
+#[expect(clippy::single_call_fn, reason = "registered as an Update system")]
+fn fit_to_window(
+    window: Single<'_, '_, &Window>,
+    mut backdrops: Query<'_, '_, &mut Transform, With<Backdrop>>,
+) {
+    let scale = (window.size() + Vec2::splat(2.0)).extend(1.0);
     for mut transform in &mut backdrops {
         if transform.scale != scale {
             transform.scale = scale;
