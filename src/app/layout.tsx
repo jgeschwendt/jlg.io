@@ -18,9 +18,19 @@ export const generateMetadata = async (): Promise<Metadata> => {
   };
 };
 
-export default function RootLayout({ children }: PropsWithChildren): JSX.Element {
+export default async function RootLayout({ children }: PropsWithChildren): Promise<JSX.Element> {
+  const requestHeaders = await headers();
+  const nonce = requestHeaders.get('x-nonce') ?? undefined;
   return (
-    <html className={`${GeistSans.variable} ${GeistMono.variable}`} lang="en-US">
+    <html
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      lang="en-US"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* before first paint, so global.css hides the home's blocks only where script will fade them in; backticks, as React escapes quotes in a script's text */}
+        <script nonce={nonce}>{'document.documentElement.classList.add(`js`)'}</script>
+      </head>
       {/* <body className="bg-[oklch(.1_0_0)]" /> */}
       <body className="bg-[#030303] font-extralight text-white print:bg-white">
         {children}
