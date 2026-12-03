@@ -14,8 +14,9 @@ const links = [
   [{ svg: GitHub }, 'GitHub', 'https://github.com/jgeschwendt'],
 ] as const;
 
+// opacity starts at 0 from global.css's `.js [data-reveal]`, not from an inline `initial`, so the server HTML shows its words without script
 const ENTRANCE: Variants = {
-  [HIDE]: { opacity: 0 },
+  [HIDE]: {},
   [SHOW]: {
     opacity: 1,
     transition: { delayChildren: stagger(2) },
@@ -30,7 +31,6 @@ const MARK_TRANSITION: Transition = {
 const MARK: Variants = {
   [HIDE]: {
     fill: 'rgba(255, 255, 255, 0)',
-    opacity: 0,
     pathLength: 0,
   },
   [SHOW]: {
@@ -46,7 +46,7 @@ const BODY: Variants = {
 };
 
 const STATEMENT: Variants = {
-  [HIDE]: { opacity: 0, y: 24 },
+  [HIDE]: { y: 24 },
   [SHOW]: {
     opacity: 1,
     transition: {
@@ -58,7 +58,7 @@ const STATEMENT: Variants = {
 };
 
 const LINKS: Variants = {
-  [HIDE]: { opacity: 0 },
+  [HIDE]: {},
   [SHOW]: {
     opacity: 1,
     transition: { delayChildren: stagger(0.1) },
@@ -66,7 +66,7 @@ const LINKS: Variants = {
 };
 
 const LINK: Variants = {
-  [HIDE]: { opacity: 0, y: 24 },
+  [HIDE]: { y: 24 },
   [SHOW]: {
     opacity: 1,
     transition: {
@@ -90,6 +90,7 @@ export function Main(): JSX.Element {
       <m.div
         animate={SHOW}
         className="pointer-events-auto flex flex-col items-center"
+        data-reveal
         initial={state.hasPlayed ? SHOW : HIDE}
         variants={ENTRANCE}
       >
@@ -110,7 +111,7 @@ export function Main(): JSX.Element {
 
         <m.div className="flex flex-col items-center" variants={BODY}>
           <h1 className="sr-only">{'Joshua L Geschwendt'}</h1>
-          <m.p className="mb-8 max-w-xl text-center text-white" variants={STATEMENT}>
+          <m.p className="mb-8 max-w-xl text-center text-white" data-reveal variants={STATEMENT}>
             {statement((word) => (
               <Link className="font-bold" href="/" key={word}>
                 {word}
@@ -118,9 +119,9 @@ export function Main(): JSX.Element {
             ))}
           </m.p>
 
-          <m.ul className="flex text-white" variants={LINKS}>
+          <m.ul className="flex text-white" data-reveal variants={LINKS}>
             {links.map(([icon, label, href]) => (
-              <m.li key={label} variants={LINK}>
+              <m.li data-reveal key={label} variants={LINK}>
                 <Link
                   aria-label={label}
                   className="mx-1 flex h-11 w-11 items-center justify-center rounded-lg border-2 border-[oklch(1_0_0/.05)] bg-[oklch(1_0_0/.05)] text-2xl text-white transition duration-300 hover:border-[oklch(1_0_0/.1)] hover:bg-[oklch(1_0_0/.1)]"

@@ -216,6 +216,22 @@ fn main() -> Result<(), Box<dyn Error>> {
             "{path}: the CSP nonce is not on the rendered <script> tags"
         );
 
+        // the server HTML shows its words: nothing inline-hidden, the fade left to
+        // `.js [data-reveal]`, whose class the nonced head script sets
+        assert!(
+            !probe.body.contains("opacity:0") && !probe.body.contains("opacity: 0"),
+            "{path}: the server HTML hides content inline"
+        );
+        if path == "/" {
+            assert!(
+                probe.body.contains("data-reveal")
+                    && probe.body.contains(&format!(
+                        "<script nonce=\"{nonce}\">document.documentElement.classList.add(`js`)"
+                    )),
+                "/: the reveal hook or the js-class head script is missing"
+            );
+        }
+
         // Minted per request, so two loads of the same route must not share one.
         let again = fetch_probe(&session, path, &[]);
         assert_ne!(
