@@ -68,27 +68,9 @@
           and hazards; this page what is open.
         </p>
         <nav class="row docs-toc" aria-label="sections">
-          <a class="pill" href="#hazards">hazards</a>
           <a class="pill" href="#plan">plan</a>
         </nav>
       </header>
-
-      <section class="docs-section" id="hazards" data-component="hazards">
-        <header>
-          <h2 class="h2">Hazards</h2>
-        </header>
-        <ul class="stack" role="list">
-          <li data-hazard="shift-sandbox">
-            In a shift sandbox <code class="code">next build</code>, and with it
-            <code class="code">check:coverage</code>, cannot run: Turbopack's postcss loader binds a
-            loopback port (EPERM, even under <code class="code">shift-test</code>). A shift runs the
-            other <code class="code">check:*</code> tasks and leaves coverage to CI. bun cannot
-            write its default tempdir there:
-            <code class="code">BUN_TMPDIR=$TMPDIR BUN_INSTALL_CACHE_DIR=$TMPDIR/bun-cache</code>.
-            ⁅unverified 2026-12-08 · observed 2026-10-13, not re-probed in a shift sandbox⁆
-          </li>
-        </ul>
-      </section>
 
       <section class="docs-section" id="plan" data-component="plan">
         <header>
@@ -97,9 +79,10 @@
         <h3 class="h3">Next</h3>
         <ol class="stack" id="next">
           <li data-next="writing">
-            Land <code class="code">/writing</code> (MDX posts, sitemap) under the 100 % gate.
-            Monetization needs owner actions first: GitHub Sponsors or a tip link, an Amazon
-            Associates tag; AdSense rejected.
+            Land <code class="code">/writing</code> (MDX posts, sitemap), in progress on branch
+            <code class="code">task/blog</code>, under the 100 % gate. Monetization needs owner
+            actions first: GitHub Sponsors or a tip link, an Amazon Associates tag; AdSense
+            rejected.
           </li>
         </ol>
       </section>

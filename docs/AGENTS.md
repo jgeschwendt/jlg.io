@@ -2,7 +2,7 @@
 
 ```stele
 kind: container
-purpose: "index.html — the design page: hazards for working here and the plan (ol#next), in order."
+purpose: "index.html — the design page: the plan (ol#next), in order; Pages serves it at the root, the coverage report under /coverage/."
 ```
 
 <!-- @stele -->
