@@ -3,9 +3,8 @@ name: coverage
 # The production coverage flow, whole: an instrumented `next build` (whose
 # static-generation workers dump their counters through the `bunfig.toml`
 # preload), the e2e suite (e2e/) against `next start`, and a
-# merged report that fails the job if any metric falls under 100. The
-# HTML report is then published to Pages, so the number in the badge and the
-# report behind it come from the same run.
+# merged report that fails the job if any metric falls under 100. Pages then
+# serves docs/ at its root and the HTML report under /coverage/.
 
 on:
   push:
@@ -80,11 +79,13 @@ jobs:
         with:
           enablement: true
 
-      # The Istanbul HTML report's root is `coverage/index.html`, so the site
-      # root serves the report with no wrapper page.
+      # The design page (docs/) is the site root; the Istanbul HTML report sits
+      # under /coverage/.
+      - run: mkdir _site && cp docs/*.html _site && cp -R coverage _site/coverage
+
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: coverage
+          path: _site
 
   deploy:
     environment:

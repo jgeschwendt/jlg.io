@@ -1,1 +1,3 @@
-<h1 align="center"><a href="https://jlg.io">jlg.io 👾</a></h1>
+# jlg.io
+
+A personal web profile: a Next site on Bun with a Rust/wasm animated background.
