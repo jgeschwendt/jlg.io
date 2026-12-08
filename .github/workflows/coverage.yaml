@@ -73,8 +73,8 @@ jobs:
           path: coverage/
           retention-days: 30
 
-      # `enablement: true`: Pages is not turned on for this repository yet, so
-      # the action provisions it on the first run instead of failing.
+      # `enablement: true`: the action provisions Pages if it is ever turned off,
+      # instead of failing.
       - uses: actions/configure-pages@v6
         with:
           enablement: true

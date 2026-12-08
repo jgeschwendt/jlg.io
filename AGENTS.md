@@ -37,7 +37,7 @@ hazards:
 
 | node | kind      | purpose                                                                                                                                           | unfold                                         |
 | ---- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| docs | container | index.html — the design page: hazards for working here and the plan (ol#next), in order.                                                          | `stele unfold docs` · or read `docs/AGENTS.md` |
+| docs | container | index.html — the design page: the plan (ol#next), in order; Pages serves it at the root, the coverage report under /coverage/.                    | `stele unfold docs` · or read `docs/AGENTS.md` |
 | src  | container | Next App Router UI (app/ pages, components/) plus the proxy handler chain under server/proxy. Rendering is fully dynamic — see the CSP invariant. | `stele unfold src` · or read `src/AGENTS.md`   |
 
 ## Indexes
@@ -59,3 +59,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Working here
+
+- The `blog` worktree (branch `task/blog`) holds the only copy of the `/writing` work, uncommitted: `src/app/writing/`, `src/content/`, the MDX wiring, `sitemap.ts`, `server/origin.ts`. Never clean, reset or remove it.
+- A sandbox without network or loopback binds cannot run `next build`, and so not `check:coverage`: Turbopack's postcss loader binds a loopback port (EPERM). `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` gets past the offline Google Fonts fetch but not the bind; there, run the other `check:*` tasks and leave coverage to CI. bun cannot write its default tempdir there either: prefix `BUN_TMPDIR=$TMPDIR BUN_INSTALL_CACHE_DIR=$TMPDIR/bun-cache`. ⁅unverified 2026-12-08 · observed 2026-10-13 under shift-test, not re-probed⁆

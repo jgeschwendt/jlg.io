@@ -1,3 +1,3 @@
 # jlg.io
 
-A personal web profile: a Next site on Bun with a Rust/wasm animated background.
+The personal web profile served at jlg.io: a Next site on Bun with a Rust/wasm animated background.
