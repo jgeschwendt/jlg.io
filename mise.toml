@@ -1,6 +1,7 @@
 [tools]
 # ※ config-runtime
 bun = "1.4.4"
+"github:jgeschwendt/stele" = "0.4.0"
 hk = { version = "2.10.0", workflow = "release.yml" }
 mr-boxington = { version = "1.29.0", workflow = "release.yml@refs/heads/main" }
 rust = { version = "stable", mr_boxington = true }

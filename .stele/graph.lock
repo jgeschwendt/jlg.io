@@ -45,7 +45,7 @@
           "text": "ONE RUNTIME — mise pins bun alone (node dropped 2026-10-31): repo-owned invocations still carry --bun/bunx --bun so next, oxlint and @jlg/oxlint's JS plugins never pick up a stray node; node-shebang bins (agent-browser, cspell) run under bun itself when no node is on PATH, vercel 65.9 is a native binary, and the node a CI runner image carries is nothing here may depend on",
           "verified": {
             "digest": null,
-            "sha": "0c0f002c54cbcfac8fa791e4412efc6911d7e53d"
+            "sha": "3fee40a1ac38de2577d5905c2ec4b354bd244863"
           }
         },
         {
@@ -57,7 +57,7 @@
           "text": "FORMAT POLICY — printWidth is deliberately absent (oxfmt default 100; the repo predates the base's former 80); singleQuote comes from the @jlg/oxfmt base via defineConfig",
           "verified": {
             "digest": "7de9a48dc98775f794e132fdce92cd49f581c3499bee4f56ff1f8790762f64af",
-            "sha": "0c0f002c54cbcfac8fa791e4412efc6911d7e53d"
+            "sha": "3fee40a1ac38de2577d5905c2ec4b354bd244863"
           }
         },
         {
@@ -69,7 +69,7 @@
           "text": "UNMATCHED-PATTERN FOOTGUN — oxlint (exit 1, 'No files found to lint') and bun fmt (exit 2, 'Expected at least one target file') both fail the commit when every staged file is ignored; --no-error-on-unmatched-pattern is load-bearing on both pre-commit steps in hk.pkl",
           "verified": {
             "digest": null,
-            "sha": "0c0f002c54cbcfac8fa791e4412efc6911d7e53d"
+            "sha": "3fee40a1ac38de2577d5905c2ec4b354bd244863"
           }
         },
         {
@@ -80,8 +80,8 @@
           "resolved": "scripts/background-wasm.ts:44",
           "text": "WASM OUTPUT — public/background is wasm-bindgen output, gitignored: deploy.yaml regenerates it with `bun run background:build` before `vercel build`, or restores it from a cache keyed on the crate sources and build script, and local dev runs the same command once for the background to render — never hand-edited or committed, ignored by both lint and fmt",
           "verified": {
-            "digest": "f5a239e2ae9f1e43569e8052af97b08d28ca6b71f7588875a6ef23ef07714b28",
-            "sha": "0c0f002c54cbcfac8fa791e4412efc6911d7e53d"
+            "digest": "af80bd33ad1bcd607376f137410ef5ae6a754400eb2b1f20b2b3c4c590f84224",
+            "sha": "3fee40a1ac38de2577d5905c2ec4b354bd244863"
           }
         }
       ],
@@ -109,7 +109,8 @@
       },
       "id": "/",
       "kind": "system",
-      "purpose": "Personal web profile — Next 16 App Router on Bun, deployed to Vercel, with a Rust/Bevy wasm animated background and a strict per-request CSP. No backend; the site IS the product."
+      "purpose": "Personal web profile — Next 16 App Router on Bun, deployed to Vercel, with a Rust/Bevy wasm animated background and a strict per-request CSP. No backend; the site IS the product.",
+      "source": "AGENTS.md"
     },
     "docs": {
       "budget": null,
@@ -126,7 +127,8 @@
       },
       "id": "docs",
       "kind": "container",
-      "purpose": "index.html — the design page: the plan (ol#next), in order; Pages serves it at the root, the coverage report under /coverage/."
+      "purpose": "index.html — the design page: the plan (ol#next), in order; Pages serves it at the root, the coverage report under /coverage/.",
+      "source": "docs/AGENTS.md"
     },
     "src": {
       "budget": null,
@@ -139,8 +141,8 @@
           "resolved": "src/server/proxy/content-security-policy.ts:10",
           "text": "CSP DYNAMIC — every response carries a fresh per-request CSP nonce minted in the proxy; a build-time static shell cannot hold it, so cacheComponents stays OFF in next.config.js and these routes stay fully dynamic (no cache flag at all — nothing uses the `use cache` directive)",
           "verified": {
-            "digest": "ee7192aa252e0b0d99289fb81687bba5ace4b83e3c7d9dd97bedfdcb9177db30",
-            "sha": "0c0f002c54cbcfac8fa791e4412efc6911d7e53d"
+            "digest": "b7958e8cac3fe62cdebf7350a2ed4441c42ba622b8d7dfb6db083130ce667038",
+            "sha": "3fee40a1ac38de2577d5905c2ec4b354bd244863"
           }
         },
         {
@@ -152,7 +154,7 @@
           "text": "PROXY SHORT-CIRCUIT — a proxy handler aborts the chain by THROWING a NextResponse (caught in createProxy and returned as-is); a normally-returned response is merged into the shared response, not short-circuited",
           "verified": {
             "digest": "4715fb15c1c7de356e5bfc42cfd4a568bfbae169523eb57d1418477af7f01d78",
-            "sha": "0c0f002c54cbcfac8fa791e4412efc6911d7e53d"
+            "sha": "3fee40a1ac38de2577d5905c2ec4b354bd244863"
           }
         }
       ],
@@ -168,8 +170,9 @@
       },
       "id": "src",
       "kind": "container",
-      "purpose": "Next App Router UI (app/ pages, components/) plus the proxy handler chain under server/proxy. Rendering is fully dynamic — see the CSP invariant."
+      "purpose": "Next App Router UI (app/ pages, components/) plus the proxy handler chain under server/proxy. Rendering is fully dynamic — see the CSP invariant.",
+      "source": "src/AGENTS.md"
     }
   },
-  "version": 2
+  "version": 3
 }
