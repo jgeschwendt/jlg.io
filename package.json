@@ -49,12 +49,12 @@
     "istanbul-lib-report": "3.0.1",
     "istanbul-reports": "3.2.0",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "postcss": "8.5.35",
     "swc-plugin-coverage-instrument": "0.0.33",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
-    "vercel": "69.4.0"
+    "typescript": "7.1.2",
+    "vercel": "69.5.0"
   },
   "engines": {
     "node": "24.x"
