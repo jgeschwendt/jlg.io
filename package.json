@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@jlg/oxfmt": "0.1.2",
-    "@jlg/oxlint": "0.1.6",
+    "@jlg/oxlint": "0.1.7",
     "@jlg/tsconfig": "0.1.3",
     "@tailwindcss/postcss": "4.3.5",
     "@types/istanbul-lib-coverage": "2.0.6",
@@ -54,7 +54,7 @@
     "swc-plugin-coverage-instrument": "0.0.33",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "vercel": "69.8.0"
+    "vercel": "69.10.0"
   },
   "engines": {
     "node": "24.x"
