@@ -10,6 +10,9 @@ const atkinson = atkinsonHyperlegibleNext({
   subsets: ['latin'],
 });
 
+const enSpace = '\u{2002}';
+const separator = `${enSpace}·${enSpace}`;
+
 export function Sheet(): JSX.Element {
   return (
     <div
@@ -36,7 +39,7 @@ export function Sheet(): JSX.Element {
                   <h3 className="text-[0.8125rem] font-medium text-black/87">
                     {company}
                     <span className="text-[0.75rem] font-light text-black/66">
-                      {`\u{2002}·\u{2002}${title}`}
+                      {`${separator}${title}`}
                     </span>
                   </h3>
                   <span className="text-[0.75rem] whitespace-nowrap text-black/55">
@@ -52,7 +55,7 @@ export function Sheet(): JSX.Element {
                 )}
                 <div className="text-[0.75rem]">
                   <span className="font-normal text-black/87">{'Stack:'}</span>
-                  {`\u{2002}${technologies.join('\u{2002}·\u{2002}')}`}
+                  {`${enSpace}${technologies.join(separator)}`}
                 </div>
               </li>
             ))}
@@ -69,7 +72,7 @@ export function Sheet(): JSX.Element {
                 <div className="space-y-1.5" key={degree}>
                   <div>
                     <span className="font-normal text-black/87">{degree}</span>
-                    <i>{`\u{2002}·\u{2002}${specialization}`}</i>
+                    <i>{`${separator}${specialization}`}</i>
                   </div>
                   <div>{`${institution}, ${college}`}</div>
                   <div>{location}</div>

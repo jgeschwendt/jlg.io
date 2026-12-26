@@ -29,8 +29,7 @@ export function Background(): JSX.Element {
 
       if (!state.loaded) {
         state.loaded = true;
-        // Runtime import so the wasm-bindgen glue in public/ stays out of the bundle; the
-        // non-literal specifier keeps TS module resolution out of it.
+        // A non-literal specifier keeps TS from resolving the wasm-bindgen glue in public/.
         const specifier = '/background/background.js';
         void (async (): Promise<void> => {
           try {
