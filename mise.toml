@@ -1,9 +1,9 @@
 [tools]
 # ※ config-runtime
-bun = "1.4.4"
+bun = "1.5.0"
 "github:jgeschwendt/stele" = "0.4.0"
-hk = { version = "2.10.0", workflow = "release.yml" }
-mr-boxington = { version = "1.29.0", workflow = "release.yml@refs/heads/main" }
+hk = { version = "2.18.0", workflow = "release.yml" }
+mr-boxington = { version = "2.5.1", workflow = "release.yml@refs/heads/main" }
 rust = { version = "stable", mr_boxington = true }
 
 [env]
@@ -22,7 +22,7 @@ description = "Format check (bun fmt)"
 run = "bun fmt --check"
 
 [tasks."check:lint"]
-description = "Lint with oxlint"
+description = "Lint (bun lint)"
 run = "bun lint"
 
 [tasks."check:rust"]

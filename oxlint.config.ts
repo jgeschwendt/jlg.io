@@ -82,7 +82,6 @@ export default defineConfig({
     {
       files: ['**/*.ts', '**/*.tsx'],
       rules: {
-        'import/no-unassigned-import': ['warn', { allow: ['@/app/global.css'] }],
         'import-js/no-internal-modules': [
           'warn',
           {
@@ -97,6 +96,7 @@ export default defineConfig({
             ],
           },
         ],
+        'import/no-unassigned-import': ['warn', { allow: ['@/app/global.css'] }],
         // as eslint.config.js scoped it: .js files keep the base's max of 10
         'max-statements': ['error', Number('20')],
       },
