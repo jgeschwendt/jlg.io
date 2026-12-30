@@ -73,12 +73,21 @@ impl Bypass {
         // is perfectly healthy, because nothing executes.
         // (observed 2026-08-18 · the ci prod-gate hunt: runs failed or passed
         // by coin flip until the shell autopsy showed healthy fetch bodies)
+        // Chrome's own pages are left out: the session has opened `about:blank`,
+        // so none is the driven one, and `chrome://newtab/` answers late on a
+        // busy machine. (measured 2026-12-30 · 24 launches: 3.4 s, `about:blank`
+        // 1 ms; the gate had failed on its 20 s timeout)
         let targets = bypass.command("Target.getTargets", &json!({}), None)?;
         let target_ids: Vec<String> = targets["targetInfos"]
             .as_array()
             .ok_or("Target.getTargets returned no targetInfos")?
             .iter()
-            .filter(|info| info["type"] == "page")
+            .filter(|info| {
+                info["type"] == "page"
+                    && info["url"]
+                        .as_str()
+                        .is_some_and(|url| !url.starts_with("chrome://"))
+            })
             .filter_map(|info| info["targetId"].as_str().map(str::to_owned))
             .collect();
         if target_ids.is_empty() {
