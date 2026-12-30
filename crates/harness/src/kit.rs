@@ -197,13 +197,20 @@ pub fn base_url() -> Option<String> {
     flag("base", "HARNESS_BASE").map(|url| url.strip_suffix('/').unwrap_or(&url).to_owned())
 }
 
-/// Clicks `selector` until the location settles on `to`.
+/// Clicks `selector` once it exists, once an attempt, and waits for `to`.
+///
+/// Never again while the navigation is under way: React ignores a click that
+/// lands as it swaps the pages, so the browser follows the `href` and reloads.
+/// (measured 2026-12-30 · a click every 250 ms failed 8 of 10 local runs).
 ///
 /// `HTMLElement.click` dispatches an untrusted event, which React's synthetic
 /// handlers accept and next/link's `preventDefault` still fires on — so this is
 /// a genuine client-side navigation, not a disguised `location.assign`.
 pub fn click_until(session: &Session, base: &str, selector: &str, from: &str, to: &str) {
-    let action = format!("document.querySelector('{selector}')?.click(); ");
+    let action = format!(
+        "const el = document.querySelector('{selector}'); \
+         if (el && !window.__harness_clicked) {{ window.__harness_clicked = true; el.click(); }} "
+    );
     settle(session, base, &action, from, to, selector);
 }
 
@@ -341,11 +348,13 @@ pub fn harvest(session: &Session, output: &Path, label: &str) -> (String, usize)
     write_map(output, &format!("client-harness-{label}"), raw)
 }
 
-/// Sets the `settle`/`back_until` sentinel and arms the RSC tap in one round
-/// trip.
+/// Sets the `settle`/`back_until` sentinel, allows `click_until` its one click
+/// and arms the RSC tap in one round trip.
 fn mark(session: &Session) {
     session
-        .eval(&format!("(window.__harness = true, {RSC_TAP})"))
+        .eval(&format!(
+            "(window.__harness = true, window.__harness_clicked = false, {RSC_TAP})"
+        ))
         .expect("mark the document");
 }
 
