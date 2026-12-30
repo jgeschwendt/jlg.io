@@ -26,7 +26,7 @@
     "@vercel/speed-insights": "2.1.1",
     "geist": "1.10.0",
     "http-status-codes": "2.3.0",
-    "motion": "15.0.3",
+    "motion": "15.0.4",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -52,7 +52,7 @@
     "swc-plugin-coverage-instrument": "0.0.33",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "vercel": "69.10.0"
+    "vercel": "69.11.1"
   },
   "engines": {
     "node": "24.x"
