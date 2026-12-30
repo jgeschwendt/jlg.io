@@ -1,53 +1,18 @@
 # jlg.io
 
-```stele
-kind: system
-purpose: Personal web profile — Next 16 App Router on Bun, deployed to Vercel, with a Rust/Bevy wasm animated background and a strict per-request CSP. No backend; the site IS the product.
-commands:
-  background:build: bun run background:build
-  build: bun run build
-  check: mise run check
-  dev: bun run dev
-  e2e:remote: bun run e2e:remote <deployment-url>
-  fmt:check: bun fmt --check
-  lint: bun lint
-  typecheck: bun check
-invariants:
-  - claim: FORMAT POLICY — printWidth is deliberately absent (oxfmt default 100; the repo predates the base's former 80); singleQuote comes from the @jlg/oxfmt base via defineConfig
-    anchor: ※ format-policy
-hazards:
-  - claim: 'ONE RUNTIME — mise pins bun alone (node dropped 2026-10-31): repo-owned invocations still carry --bun/bunx --bun so next never picks up a stray node, and bun lint runs @jlg/oxlint''s JS plugins in bun itself; node-shebang bins (agent-browser, cspell) run under bun when no node is on PATH, vercel is a native binary, and the node a CI runner image carries is nothing here may depend on'
-    anchor: ※ config-runtime
-  - claim: UNMATCHED-PATTERN FOOTGUN — bun lint (exit 1) and bun fmt (exit 2, 'Expected at least one target file') both fail the commit when every staged file is ignored; --no-error-on-unmatched-pattern is load-bearing on both pre-commit steps in hk.pkl
-    anchor: ※ hk-unmatched
-  - claim: 'WASM OUTPUT — public/background is wasm-bindgen output, gitignored: deploy.yaml regenerates it with `bun run background:build` before `vercel build`, or restores it from a cache keyed on the crate sources and build script, and local dev runs the same command once for the background to render — never hand-edited or committed, ignored by both lint and fmt'
-    anchor: ※ wasm-output
-```
+Personal web profile: Next 16 App Router on Bun, deployed to Vercel, with a Rust/Bevy wasm animated background and a strict per-request CSP. No backend; the site IS the product.
 
-<!-- @stele -->
+Gate: `mise run check`. The e2e suite against a deployment: `bun run e2e:remote <deployment-url>`.
 
-## Hazards (4 active)
+## Invariants
 
-- ⚠ `/`: ONE RUNTIME — mise pins bun alone (node dropped 2026-10-31): repo-owned invocations still carry --bun/bunx --bun so next never picks up a stray node, and bun lint runs @jlg/oxlint's JS plugins in bun itself; node-shebang bins (agent-browser, cspell) run under bun when no node is on PATH, vercel is a native binary, and the node a CI runner image carries is nothing here may depend on (→ ※ config-runtime)
-- ⚠ `/`: UNMATCHED-PATTERN FOOTGUN — bun lint (exit 1) and bun fmt (exit 2, 'Expected at least one target file') both fail the commit when every staged file is ignored; --no-error-on-unmatched-pattern is load-bearing on both pre-commit steps in hk.pkl (→ ※ hk-unmatched)
-- ⚠ `src`: PROXY SHORT-CIRCUIT — a proxy handler aborts the chain by THROWING a NextResponse (caught in createProxy and returned as-is); a normally-returned response is merged into the shared response, not short-circuited (→ ※ proxy-short-circuit)
-- ⚠ `/`: WASM OUTPUT — public/background is wasm-bindgen output, gitignored: deploy.yaml regenerates it with `bun run background:build` before `vercel build`, or restores it from a cache keyed on the crate sources and build script, and local dev runs the same command once for the background to render — never hand-edited or committed, ignored by both lint and fmt (→ ※ wasm-output)
+- **Format policy.** `printWidth` is deliberately absent (oxfmt default 100; the repo predates the base's former 80); `singleQuote` comes from the `@jlg/oxfmt` base via `defineConfig`.
 
-## Map
+## Hazards
 
-| node | kind      | purpose                                                                                                                                           | unfold                                       |
-| ---- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| src  | container | Next App Router UI (app/ pages, components/) plus the proxy handler chain under server/proxy. Rendering is fully dynamic — see the CSP invariant. | `stele unfold src` · or read `src/AGENTS.md` |
-
-## Indexes
-
-All invariants: `.stele/index/invariants.md` · all hazards: `.stele/index/hazards.md`
-
-## Engine
-
-`stele` CLI available → `stele root | unfold <id> | invariants --touching <path> | hazards | nodes --kind <k>`. MCP: `stele serve`.
-No engine → everything above is complete; nested AGENTS.md files carry the detail (nearest file wins).
-<!-- @end -->
+- **One runtime.** bun is the only JS runtime mise pins (node dropped 2026-10-31): the `next` and `vercel` invocations still carry `--bun`/`bunx --bun` so next never picks up a stray node, and `bun lint` runs `@jlg/oxlint`'s JS plugins in bun itself. Node-shebang bins (agent-browser, cspell) run under bun when no node is on PATH, vercel is a native binary, and nothing here may depend on the node a CI runner image carries.
+- **Unmatched pattern.** `bun lint` (exit 1) and `bun fmt` (exit 2, "Expected at least one target file") both fail the commit when every staged file is ignored; `--no-error-on-unmatched-pattern` is load-bearing on both pre-commit steps in `hk.pkl`.
+- **Wasm output.** `public/background` is wasm-bindgen output, gitignored: `deploy.yaml` regenerates it with `bun run background:build` before `vercel build`, or restores it from a cache keyed on the crate sources and build script, and local dev runs the same command once for the background to render. Never hand-edited or committed; ignored by both lint and fmt.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

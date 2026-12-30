@@ -41,7 +41,6 @@ run('cargo', [
   'wasm32-unknown-unknown',
 ]);
 
-// ※ wasm-output
 run('wasm-bindgen', [
   '--no-typescript',
   '--out-dir',

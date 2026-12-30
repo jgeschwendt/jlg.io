@@ -4,10 +4,9 @@ amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.
 //
 // --no-error-on-unmatched-pattern is load-bearing on both pre-commit steps: hk
 // selects files by glob, but bun fmt and bun lint then apply their own ignores,
-// and when every selected file is ignored (a commit touching only .stele/ lock
-// and index files, or only next-env.d.ts) bun lint exits 1 and bun fmt exits 2
-// ("Expected at least one target file"), aborting the commit.
-// ※ hk-unmatched
+// and when every selected file is ignored (for bun lint, a commit whose only
+// script is a .d.ts) bun lint exits 1 and bun fmt exits 2 ("Expected at least
+// one target file"), aborting the commit.
 hooks {
   // Check-only: a fix step rewrites and stages the whole file, so a partly
   // staged file would carry its unstaged hunks into the commit, and hk's only
@@ -30,8 +29,8 @@ hooks {
       }
     }
   }
-  // rules/stele.md's pre-push gate: the whole gate (mise.toml's check, CI's
-  // check and harness jobs), run locally before the push.
+  // The whole gate (mise.toml's check, CI's check and harness jobs), run locally
+  // before the push.
   // The unset keeps git's hook-exported GIT_DIR & co. out of child processes.
   ["pre-push"] {
     steps {

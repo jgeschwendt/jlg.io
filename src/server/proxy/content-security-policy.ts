@@ -7,7 +7,7 @@ export const contentSecurityPolicy = (
   request: NextRequest,
   response: NextResponse,
 ): NextResponse => {
-  // ※ csp-dynamic
+  // per request, so no route may be static (src/AGENTS.md)
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const policy = {
     'base-uri': "'self'",
