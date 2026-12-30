@@ -123,7 +123,7 @@ export default defineConfig({
     },
     {
       // a thrown NextResponse IS the proxy chain's short-circuit contract
-      // (※ proxy-short-circuit) — scoped here, as inline directives are banned
+      // (src/AGENTS.md) — scoped here, as inline directives are banned
       files: ['src/server/proxy/coverage-fault.ts'],
       rules: {
         'typescript/only-throw-error': 'off',

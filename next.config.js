@@ -43,7 +43,7 @@ const config = {
   // No cache flags at all: nothing here uses the `use cache` directive, and
   // cacheComponents stays off because its build-time static shell can't carry
   // the per-request CSP nonce — routes must stay fully dynamic (see
-  // src/AGENTS.md · CSP DYNAMIC).
+  // src/AGENTS.md · CSP dynamic).
   experimental: isCoverage ? { swcPlugins: coverageSwcPlugins } : {},
 };
 

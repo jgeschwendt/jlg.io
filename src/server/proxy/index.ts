@@ -12,7 +12,7 @@ const createProxy =
   async (request: Readonly<NextRequest>): Promise<Response> => {
     const modifiedResponse = new NextResponse();
 
-    // ※ proxy-short-circuit
+    // a thrown NextResponse short-circuits; a returned one is ignored
     try {
       const tasks = handlers.map(async (handler) => handler(request, modifiedResponse));
 

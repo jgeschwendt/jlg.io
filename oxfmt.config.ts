@@ -7,9 +7,9 @@ if (!existsSync(new URL(stylesheet, import.meta.url))) {
   throw new Error(`oxfmt.config.ts: tailwind stylesheet ${stylesheet} not found`);
 }
 
-// ※ format-policy
+// printWidth is deliberately absent: oxfmt's default 100
 export default defineConfig({
-  ignorePatterns: ['.stele/**', 'public/background/**'],
+  ignorePatterns: ['public/background/**'],
   sortTailwindcss: {
     stylesheet,
   },
