@@ -95,4 +95,4 @@ const contacts = [
 
 const region = 'West Michigan';
 
-export { contacts, education, experience, region };
+export { contacts, education, experience, region, type Education, type Experience };
