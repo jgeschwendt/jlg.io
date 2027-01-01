@@ -1,6 +1,6 @@
 # jlg.io
 
-Personal web profile: Next 16 App Router on Bun, deployed to Vercel, with a Rust/Bevy wasm animated background and a strict per-request CSP. No backend; the site IS the product.
+Personal web profile: Next 16 App Router on Bun, deployed to Vercel, with a Rust/Bevy wasm animated background and a strict per-request CSP. No backend and no `docs/`; the site IS the product.
 
 Gate: `mise run check`. The e2e suite against a deployment: `bun run e2e:remote <deployment-url>`.
 
